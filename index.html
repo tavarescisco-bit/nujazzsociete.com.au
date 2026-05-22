@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nu Jazz Société · Thursdays · Melbourne</title>
+<meta name="description" content="Live music, a chef's table, burlesque after dark. Thursdays — for the people who don't work Fridays.">
+<meta property="og:title" content="Nu Jazz Société">
+<meta property="og:description" content="Live music, a chef's table, burlesque after dark.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nujazzsociete.com.au">
+<meta name="theme-color" content="#3a1408">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@200;300;400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ember: #C7421A;
+    --rust: #7a2a12;
+    --char: #1a1208;
+    --ink: #0c0805;
+    --champagne: #E8D9B0;
+    --cream: #F5EFE2;
+    --brass: #C9A24A;
+    --ash: rgba(232, 217, 176, 0.30);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--char);
+    color: var(--champagne);
+    font-family: "Inter", -apple-system, sans-serif;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body {
+    background:
+      radial-gradient(ellipse 90% 75% at 28% 28%, #D04A1C 0%, rgba(208, 74, 28, 0) 55%),
+      radial-gradient(ellipse 80% 70% at 78% 88%, var(--ink) 0%, rgba(12, 8, 5, 0) 65%),
+      linear-gradient(135deg, var(--rust) 0%, var(--char) 55%, var(--ink) 100%);
+    background-attachment: fixed;
+    position: relative;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    opacity: 0.55;
+    mix-blend-mode: overlay;
+  }
+  main {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 64px 32px;
+    text-align: center;
+  }
+  .logo {
+    margin-bottom: 56px;
+    animation: fadeIn 1.4s ease-out;
+  }
+  .wordmark-svg {
+    display: block;
+    width: clamp(280px, 58vw, 540px);
+    height: auto;
+  }
+  .wm-line {
+    font-family: "Antonio", "Oswald", sans-serif;
+    font-weight: 300;
+    fill: none;
+    stroke: var(--champagne);
+    stroke-width: 1.6;
+    paint-order: stroke;
+  }
+  .wm-line-1 { font-size: 130px; letter-spacing: 6px; }
+  .wm-line-2 { font-size: 58px;  letter-spacing: 18px; }
+  .wm-rule {
+    stroke: var(--champagne);
+    stroke-width: 1.4;
+    opacity: 0.95;
+  }
+  h1 {
+    font-family: "Playfair Display", "Inter", serif;
+    font-weight: 400;
+    font-size: clamp(26px, 3.4vw, 40px);
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+    color: var(--cream);
+    max-width: 760px;
+    margin-bottom: 22px;
+    animation: fadeIn 1.4s ease-out 0.2s both;
+  }
+  .ember-word {
+    color: var(--ember);
+    font-style: italic;
+    font-weight: 500;
+  }
+  .sub {
+    font-family: "Inter", sans-serif;
+    font-weight: 300;
+    font-size: clamp(14px, 1.3vw, 16px);
+    color: var(--champagne);
+    opacity: 0.75;
+    letter-spacing: 0.02em;
+    max-width: 560px;
+    line-height: 1.55;
+    margin-bottom: 48px;
+    animation: fadeIn 1.4s ease-out 0.4s both;
+  }
+  .date-pill {
+    display: inline-block;
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.4em;
+    color: var(--brass);
+    padding: 12px 22px;
+    border: 1px solid var(--ash);
+    border-radius: 2px;
+    margin-bottom: 56px;
+    animation: fadeIn 1.4s ease-out 0.6s both;
+  }
+  form {
+    display: flex;
+    flex-direction: row;
+    gap: 0;
+    width: 100%;
+    max-width: 480px;
+    margin-bottom: 16px;
+    animation: fadeIn 1.4s ease-out 0.8s both;
+  }
+  input[type="email"] {
+    flex: 1;
+    background: rgba(12, 8, 5, 0.35);
+    border: 1px solid var(--ash);
+    border-right: none;
+    color: var(--champagne);
+    font-family: "Inter", sans-serif;
+    font-size: 15px;
+    font-weight: 300;
+    padding: 16px 20px;
+    outline: none;
+    letter-spacing: 0.02em;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  input[type="email"]:focus {
+    border-color: var(--champagne);
+    background: rgba(12, 8, 5, 0.55);
+  }
+  input[type="email"]::placeholder {
+    color: var(--champagne);
+    opacity: 0.45;
+  }
+  button {
+    background: var(--ember);
+    color: var(--cream);
+    border: 1px solid var(--ember);
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    padding: 0 28px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  button:hover {
+    background: var(--champagne);
+    color: var(--char);
+    border-color: var(--champagne);
+  }
+  .hint {
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--champagne);
+    opacity: 0.5;
+    letter-spacing: 0.05em;
+    margin-bottom: 64px;
+    animation: fadeIn 1.4s ease-out 1s both;
+  }
+  .success {
+    display: none;
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--brass);
+    margin-bottom: 64px;
+  }
+  .success.show { display: block; }
+  form.hide { display: none; }
+  .hint.hide { display: none; }
+  footer {
+    margin-top: auto;
+    font-family: "Inter", sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.35em;
+    color: var(--champagne);
+    opacity: 0.45;
+    padding-top: 80px;
+    animation: fadeIn 1.4s ease-out 1.2s both;
+  }
+  footer .dot { margin: 0 12px; opacity: 0.5; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (max-width: 600px) {
+    main { padding: 48px 24px; }
+    form { flex-direction: column; }
+    input[type="email"] {
+      border-right: 1px solid var(--ash);
+      border-bottom: none;
+    }
+    button { padding: 16px 28px; }
+    .wm-line-1 { font-size: 130px; letter-spacing: 4px; }
+    .wm-line-2 { font-size: 58px;  letter-spacing: 14px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="logo" role="img" aria-label="Nu Jazz Société">
+    <svg class="wordmark-svg" viewBox="0 0 720 280" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <text class="wm-line wm-line-1" x="360" y="150" text-anchor="middle">NU JAZZ</text>
+      <line class="wm-rule" x1="40" y1="108" x2="680" y2="108" />
+      <text class="wm-line wm-line-2" x="360" y="240" text-anchor="middle">SOCIÉTÉ</text>
+    </svg>
+  </div>
+
+  <h1>Live music, a <span class="ember-word">chef's table</span>, burlesque after dark.</h1>
+  <p class="sub">Ascend into the room Melbourne forgot it built. Thursdays — an early access kind of night.</p>
+
+  <div class="date-pill">THU 2 JULY 2026 · MELBOURNE</div>
+
+  <form id="waitlist-form" novalidate>
+    <input type="email" name="email" placeholder="Your email" required aria-label="Email address">
+    <button type="submit">NOTIFY ME ▸</button>
+  </form>
+  <p class="hint" id="hint">Booth bookings open here first.</p>
+  <p class="success" id="success">You're on the list. Watch your inbox.</p>
+
+  <footer>
+    NU JAZZ SOCIÉTÉ <span class="dot">·</span> 2026 <span class="dot">·</span> @NUJAZZSOCIETE
+  </footer>
+</main>
+
+<script>
+  document.getElementById('waitlist-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var email = this.email.value.trim();
+    if (!email || !email.includes('@')) {
+      this.email.focus();
+      return;
+    }
+    // TODO: replace with Mailchimp embed action when ready
+    console.log('Email captured (placeholder):', email);
+    document.getElementById('waitlist-form').classList.add('hide');
+    document.getElementById('hint').classList.add('hide');
+    document.getElementById('success').classList.add('show');
+  });
+</script>
+</body>
+</html>
